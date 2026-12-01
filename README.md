@@ -1,28 +1,29 @@
 # Resume/CV Analyzer
 
-A web application for comparing PDF resumes against job descriptions.
+A web app that compares PDF resumes against a job description.
 
-## Live Demo
+## Live demo
 
-Live Deployment: [ai-resume-cv-analyzer.vercel.app](https://ai-resume-cv-analyzer.vercel.app/)
+Live deployment: [ai-resume-cv-analyzer.vercel.app](https://ai-resume-cv-analyzer.vercel.app/)
 
-![Live Demo](docs/media/demo.gif)
+![Walkthrough of the upload form and the provider settings panel](docs/media/demo.gif)
 
-[Watch full MP4 walkthrough](docs/media/demo.mp4)
+[Watch the MP4 walkthrough](docs/media/demo.mp4)
 
 ## Screenshots
 
-| Resume & Job Description Input | Provider & Model Settings |
+| Resume and job description input | Provider and model settings |
 | :---: | :---: |
-| ![Resume & Job Description Input](docs/media/screenshot-desktop.png) | ![Provider & Model Settings](docs/media/screenshot-interactive.png) |
+| ![Resume upload area, job description field, and Start Analysis button](docs/media/screenshot-desktop.png) | ![Expanded settings panel with provider, model ID, and API key fields](docs/media/screenshot-interactive.png) |
 
 ## Features
-- **File Parsing**: Extracts text from PDF files using `pdf-parse`.
-- **Comparison**: Displays multiple resumes side-by-side.
-- **Keyword Analysis**: Calculates keyword matches and flags missing terms from a provided job description.
-- **Stateless Operation**: Requires user-provided API keys per session.
 
-## Workflow Architecture
+- Extracts text from PDF files with `pdf-parse`.
+- Shows multiple resumes side by side.
+- Counts keyword matches and flags terms from the job description that a resume is missing.
+- Stateless: users supply their own API key for each session.
+
+## Workflow
 
 ```mermaid
 graph TD
@@ -33,7 +34,7 @@ graph TD
     E --> F[Render Comparison Dashboard]
 ```
 
-## Directory Structure
+## Directory structure
 
 ```text
 /
@@ -44,13 +45,16 @@ graph TD
 └── package.json       # Dependencies & Scripts
 ```
 
-## Tech Stack
-- **Framework**: Next.js 15 (App Router + Turbopack)
-- **Animations**: Framer Motion
-- **Styling**: Tailwind CSS
-- **PDF Parsing**: `pdf-parse`
+## Tech stack
 
-## Getting Started
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Next.js 16 (App Router, Turbopack) |
+| Animation | Framer Motion |
+| Styling | Tailwind CSS 4 |
+| PDF parsing | `pdf-parse` |
+
+## Getting started
 
 ```bash
 git clone https://github.com/GaneshArwan/AIResumeCVAnalyzer.git
@@ -59,10 +63,11 @@ npm install --legacy-peer-deps
 npm run dev
 ```
 
-## Security Note
-- API keys are passed in the request body and not stored in a database.
-- Validates base URLs to mitigate SSRF.
-- Validates external responses against Zod schemas.
+## Security
+
+- API keys are sent in the request body and are not stored in a database.
+- Base URLs are validated to reduce SSRF risk.
+- External responses are validated against Zod schemas.
 
 ## License
 

@@ -10,11 +10,11 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.92.0",
-    "@google/generative-ai": "^0.21.0",
+    "@google/generative-ai": "^0.24.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.454.0",
-    "next": "^16.2.4",
+    "next": "^16.5.1",
     "openai": "^6.35.0",
     "pdf-parse": "^1.1.1",
     "react": "^19.0.0",
@@ -31,7 +31,7 @@
     "@types/react-dom": "^18",
     "eslint": "^8",
     "eslint-config-next": "^15.0.3",
-    "postcss": "^8.5.10",
+    "postcss": "^8.5.35",
     "@tailwindcss/postcss": "^4.3.5",
     "tailwindcss": "^4.3.5",
     "typescript": "^5"

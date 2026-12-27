@@ -118,12 +118,43 @@ export function validateAnalysis(data: any): any {
  */
 export function sanitizePromptContent(text: string): string {
   if (typeof text !== "string") return "";
-  // Strip any tag-like construct repeatedly until no nested tags remain
-  let sanitized = text;
-  let previous: string;
-  do {
-    previous = sanitized;
-    sanitized = sanitized.replace(/<\/?[a-zA-Z_][a-zA-Z0-9_\-.:]*>/g, "");
-  } while (sanitized !== previous);
-  return sanitized;
+  // Linear-time O(n) removal of nested or flat XML/HTML tags: <tag> or </tag>
+  const out: string[] = [];
+  const openTagIndices: number[] = [];
+  const tagNameStart = /^[a-zA-Z_]/;
+  const tagNameChar = /[a-zA-Z0-9_\-.:]/;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "<") {
+      let j = i + 1;
+      if (j < text.length && text[j] === "/") j++;
+      if (j < text.length && tagNameStart.test(text[j])) {
+        openTagIndices.push(out.length);
+      }
+      out.push(ch);
+      continue;
+    }
+
+    if (ch === ">" && openTagIndices.length > 0) {
+      const start = openTagIndices[openTagIndices.length - 1];
+      let j = start + 1;
+      if (j < out.length && out[j] === "/") j++;
+      let valid = j < out.length && tagNameStart.test(out[j]);
+      if (valid) {
+        j++;
+        while (j < out.length && tagNameChar.test(out[j])) j++;
+        valid = j === out.length;
+      }
+      if (valid) {
+        openTagIndices.pop();
+        out.length = start;
+        continue;
+      }
+    }
+
+    out.push(ch);
+  }
+
+  return out.join("");
 }

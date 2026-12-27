@@ -118,6 +118,12 @@ export function validateAnalysis(data: any): any {
  */
 export function sanitizePromptContent(text: string): string {
   if (typeof text !== "string") return "";
-  // Strip any tag-like construct: <something> or </something>
-  return text.replace(/<\/?[a-zA-Z_][a-zA-Z0-9_\-.:]*>/g, "");
+  // Strip any tag-like construct repeatedly until no nested tags remain
+  let sanitized = text;
+  let previous: string;
+  do {
+    previous = sanitized;
+    sanitized = sanitized.replace(/<\/?[a-zA-Z_][a-zA-Z0-9_\-.:]*>/g, "");
+  } while (sanitized !== previous);
+  return sanitized;
 }
